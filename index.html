@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo | Felipe Correa</title>
+    <meta name="description"
+        content="Currículo de Felipe Correa – Desenvolvedor Full-Stack com foco em PHP, Node.js, React e Inteligência Artificial.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --bg-color: #0b1120;
+            --text-color: #f8fafc;
+            --accent-color: #3b82f6;
+            --accent2: #8b5cf6;
+            --muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.06);
+            --tag-bg: rgba(59, 130, 246, 0.1);
+            --tag-border: rgba(59, 130, 246, 0.2);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ── HEADER ── */
+        header {
+            text-align: center;
+            margin-bottom: 44px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 0 4px;
+            background: linear-gradient(to right, #1d4ed8, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: #94a3b8;
+            margin: 0 0 24px;
+        }
+
+        /* ── CONTACT BAR ── */
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .contact-bar a,
+        .contact-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-bar a:hover {
+            border-color: var(--accent-color);
+            color: #60a5fa;
+            background: rgba(59, 130, 246, 0.15);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .contact-bar .icon {
+            font-style: normal;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 34px 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+            animation: fadeInUp 0.8s ease-out both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent2));
+            opacity: 0.6;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-color);
+            font-size: 1.6rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 16px;
+            margin: 0 0 24px;
+        }
+
+        .section-title .icon-badge {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 1.1rem;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+
+        /* ── PROFILE TEXT ── */
+        .profile-text {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin: 0;
+            line-height: 1.8;
+        }
+        .profile-text strong {
+            color: #f8fafc;
+        }
+
+        /* ── JOB ENTRIES ── */
+        .job {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .job:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .job-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #f8fafc;
+            margin: 0;
+        }
+
+        .job-period {
+            font-size: 0.85rem;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 4px 14px;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .job-company {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            margin: 2px 0 14px;
+        }
+
+        .job-company strong {
+            color: #cbd5e1;
+        }
+
+        .job-details {
+            margin: 0;
+            padding-left: 18px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .job-details li {
+            margin-bottom: 10px;
+            line-height: 1.75;
+        }
+
+        .job-details li::marker {
+            color: var(--accent-color);
+        }
+
+        /* ── EDUCATION ── */
+        .edu-item {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .edu-degree {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f8fafc;
+            margin: 0 0 4px;
+        }
+
+        .edu-info {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* ── SKILLS ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+        }
+
+        .skill-card strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            color: #e2e8f0;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ── PROJECT CARDS ── */
+        .project-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin: 0 0 6px;
+        }
+
+        .project-subtitle {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            margin: 0 0 16px;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin: 0 0 20px;
+            line-height: 1.7;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .project-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tag-blue { color: #60a5fa; background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.2); }
+        .tag-purple { color: #c084fc; background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.2); }
+        .tag-green { color: #34d399; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); }
+        .tag-pink { color: #f472b6; background: rgba(236, 72, 153, 0.1); border-color: rgba(236, 72, 153, 0.2); }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #f8fafc;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s;
+        }
+
+        .project-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* ── INTERPERSONAL TAGS ── */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tag:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        /* ── CTA ── */
+        .cta-wrap {
+            text-align: center;
+            margin-top: 36px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.3s, transform 0.2s;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        .cta-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.04);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── FLOATING BUTTON ── */
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 1000;
+        }
+
+        .fab svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        /* WhatsApp FAB */
+        .fab-whatsapp {
+            bottom: 90px;
+            background: linear-gradient(135deg, #25d366, #128c3e);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+        }
+
+        .fab-whatsapp:hover {
+            box-shadow: 0 10px 32px rgba(37, 211, 102, 0.55);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .fab {
+                bottom: 16px;
+                right: 16px;
+                padding: 11px 16px;
+                font-size: 0.8rem;
+            }
+
+            .fab-whatsapp {
+                bottom: 72px;
+            }
+        }
+        
+        /* Regras de Impressão */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border: none;
+            }
+            .section {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                padding: 15px !important;
+                margin-bottom: 15px !important;
+                break-inside: auto;
+                animation: none !important;
+                transform: none !important;
+            }
+            .job, .edu-item, .skill-card, .project-card {
+                break-inside: avoid;
+            }
+            .fab, .print-btn, .contact-bar a[href="#projetos"] {
+                display: none !important;
+            }
+            /* Garantir que gradientes de texto imprimam ou fiquem escuros */
+            h1 {
+                background: none !important;
+                -webkit-text-fill-color: #000 !important;
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ══ CABEÇALHO ══ -->
+        <header>
+            <h1>Felipe Correa</h1>
+            <p class="subtitle">Desenvolvedor Full-Stack · PHP | Node.js | React | IA Aplicada</p>
+            <div class="contact-bar">
+                <span><i class="icon">📍</i> São Paulo, SP</span>
+                <a href="tel:+5513998015286"><i class="icon">📞</i> (13) 998015286</a>
+                <a href="mailto:felipediasdev8@gmail.com"><i class="icon">✉️</i> felipediasdev8@gmail.com</a>
+                <a href="https://github.com/feipedev" target="_blank" rel="noopener"><i class="icon">🐙</i> GitHub</a>
+                <a href="#projetos"><i class="icon">🚀</i> Projetos</a>
+                <a href="#" onclick="window.print(); return false;" class="print-btn"><i class="icon">🖨️</i> Imprimir PDF</a>
+            </div>
+        </header>
+
+        <!-- ══ PERFIL PROFISSIONAL ══ -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon-badge">👤</span> Perfil Profissional</h2>
+            <p class="profile-text">
+                Trabalho com desenvolvimento web há mais de 4 anos, com passagens por empresas onde atuei desde a manutenção de sistemas legados em <strong>PHP/jQuery</strong> até a construção de aplicações modernas com <strong>Node.js, TypeScript e React</strong>. Minha experiência mais forte está na integração de meios de pagamento — já implementei fluxos completos de Pix, Boleto e Cartão em produção.
+                <br><br>
+                Venho de uma formação técnica em eletrônica, o que me deu um raciocínio forte para diagnóstico e troubleshooting. Hoje uso ferramentas de IA como parte natural do meu workflow de desenvolvimento, focando em entregar com mais agilidade sem comprometer a qualidade do código.
+            </p>
+        </div>
+
+        <!-- ══ EXPERIÊNCIA PROFISSIONAL ══ -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon-badge">💼</span> Experiência Profissional</h2>
+
+            <!-- JOB 1 -->
+            <div class="job">
+                <div class="job-header">
+                    <h3 class="job-title">Desenvolvedor Fullstack (Sistemas de Automação e IA)</h3>
+                    <span class="job-period">Jun/2025 – Atualmente</span>
+                </div>
+                <p class="job-company"><strong>Autônomo</strong> · São Paulo, SP</p>
+                <ul class="job-details">
+                    <li>Criação de interfaces em <strong>React</strong> com componentes reutilizáveis, focando em UX para dashboards de monitoramento em tempo real.</li>
+                    <li>Desenvolvimento de APIs com <strong>Node.js</strong> e <strong>TypeScript</strong>, estruturadas para suportar alto volume de processamento de dados.</li>
+                    <li>Integração de gateways de pagamento e manutenção contínua de sistemas em <strong>PHP</strong> e <strong>jQuery</strong>, mantendo a estabilidade dos fluxos financeiros.</li>
+                    <li>Uso de IA para automação de tarefas e otimização de contextos para desenvolvimento assistido por LLMs.</li>
+                    <li>Implementação de filas, workers e webhooks para processamento assíncrono de mensagens em segundo plano.</li>
+                </ul>
+            </div>
+
+            <!-- JOB 4 -->
+            <div class="job">
+                <div class="job-header">
+                    <h3 class="job-title">Empreendedor / Técnico em Refrigeração</h3>
+                    <span class="job-period">2016 – Jun/2025</span>
+                </div>
+                <p class="job-company"><strong>Autônomo</strong> · São Paulo, SP</p>
+                <ul class="job-details">
+                    <li>Diagnóstico e manutenção corretiva de sistemas de refrigeração e lavadoras (placas, sensores,
+                        componentes eletrônicos) — metodologia diretamente aplicada ao troubleshooting de software.</li>
+                </ul>
+            </div>
+
+            <!-- JOB 2 -->
+            <div class="job">
+                <div class="job-header">
+                    <h3 class="job-title">Analista de Sistemas – CRM</h3>
+                    <span class="job-period">Abr/2022 – Jun/2023</span>
+                </div>
+                <p class="job-company"><strong>Ni (Nuvem de Integração)</strong> · São Paulo, SP</p>
+                <ul class="job-details">
+                    <li>Implementação e configuração de sistemas CRM, contribuindo para um aumento de 15% na eficiência
+                        operacional do cliente.</li>
+                    <li>Desenvolvimento de automações em Groovy para integração entre plataformas e carga de dados em
+                        ambientes de homologação e produção.</li>
+                </ul>
+            </div>
+
+            <!-- JOB 3 -->
+            <div class="job">
+                <div class="job-header">
+                    <h3 class="job-title">Desenvolvedor Web (Sistemas de Gestão e Pagamentos)</h3>
+                    <span class="job-period">Abr/2021 – Mai/2022</span>
+                </div>
+                <p class="job-company"><strong>Sincronica</strong> · São Paulo, SP</p>
+                <ul class="job-details">
+                    <li>Implementação e homologação de integrações com gateways de pagamento (<strong>Pix, Boleto e Cartão</strong>), automatizando o fluxo de checkout e conciliação financeira.</li>
+                    <li>Sustentação de sistemas legados em <strong>PHP</strong> e <strong>MySQL</strong>, com foco em estabilidade e performance das aplicações em produção.</li>
+                    <li>Desenvolvimento de funcionalidades interativas no front-end com <strong>jQuery</strong> e <strong>JavaScript</strong>, priorizando compatibilidade cross-browser.</li>
+                    <li>Módulos de controle de rankings, inscrições em eventos e áreas administrativas para gestão de usuários.</li>
+                    <li>Refatoração de código para melhorias de segurança e performance, reduzindo tempo de carregamento em páginas críticas.</li>
+                </ul>
+            </div>
+
+
+        </div>
+
+        <!-- ══ FORMAÇÃO ACADÊMICA ══ -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon-badge">🎓</span> Formação Acadêmica</h2>
+
+            <div class="edu-item">
+                <p class="edu-degree">Tecnólogo em Gestão de Tecnologia da Informação</p>
+                <p class="edu-info">Anhanguera · São Paulo, SP &nbsp;·&nbsp; Concluído em Dez/2020</p>
+            </div>
+
+            <div class="edu-item">
+                <p class="edu-degree">Técnico em Eletrônica com Ênfase em Telecomunicações</p>
+                <p class="edu-info">Colégio Módulo · São Paulo, SP &nbsp;·&nbsp; Concluído em Dez/2016</p>
+            </div>
+        </div>
+
+        <!-- ══ IDIOMAS ══ -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon-badge">🌐</span> Idiomas</h2>
+            <div class="tags">
+                <span class="tag">Português — Nativo</span>
+                <span class="tag">Inglês — Básico (leitura técnica)</span>
+            </div>
+        </div>
+
+        <!-- ══ HABILIDADES TÉCNICAS ══ -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon-badge">⚙️</span> Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <strong>Back-end</strong>
+                    <p>PHP (Legacy & Moderno), Node.js, JavaScript, TypeScript</p>
+                </div>
+                <div class="skill-card">
+                    <strong>Front-end</strong>
+                    <p>jQuery, React, AJAX, HTML5, CSS3</p>
+                </div>
+                <div class="skill-card">
+                    <strong>Banco de Dados</strong>
+                    <p>MySQL, SQLite, Prisma ORM</p>
+                </div>
+                <div class="skill-card">
+                    <strong>IA & Ferramentas</strong>
+                    <p>Claude AI, Gemini AI, Engenharia de Prompts, APIs REST, Docker</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ PROJETOS ══ -->
+        <div class="section" id="projetos">
+            <h2 class="section-title"><span class="icon-badge">🛠️</span> Projetos em Destaque</h2>
+
+            <!-- Projeto 1: Heart AI -->
+            <div class="project-card">
+                <p class="project-title">🫀 Heart AI — Análise de Saúde com ML</p>
+                <p class="project-subtitle">Dashboard Interativo e Modelo Preditivo (85% acurácia)</p>
+                <p class="project-desc">
+                    Este projeto nasceu de uma inquietação: como transformar dados clínicos complexos em informações que realmente ajudam as pessoas? Usei o dataset Statlog Heart Disease (UCI) para criar um modelo preditivo capaz de identificar sinais de doenças cardíacas. Construí um dashboard interativo focado em comunicação humana, explicando as variáveis médicas de forma acessível.
+                </p>
+                <div class="project-tags">
+                    <span class="project-tag tag-blue">Machine Learning</span>
+                    <span class="project-tag tag-blue">Random Forest</span>
+                    <span class="project-tag tag-purple">Chart.js</span>
+                    <span class="project-tag tag-green">Data Analysis</span>
+                    <span class="project-tag tag-pink">UX/UI</span>
+                </div>
+                <a href="heart-ai/index.html" target="_blank" rel="noopener" class="project-link" style="color: #ef4444; background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3);">
+                    ❤️ Acessar Dashboard Interativo
+                </a>
+            </div>
+
+            <!-- Projeto 2: Sustentação -->
+            <div class="project-card">
+                <p class="project-title">🏢 Sustentação Técnica & Ferramentas IA</p>
+                <p class="project-subtitle">Soluções Corporativas Ágeis (PHP Legacy + Node.js + LLMs)</p>
+                <p class="project-desc">
+                    Duas frentes de trabalho: <strong>manutenção e troubleshooting</strong> de sistemas legados em PHP/jQuery, garantindo estabilidade em produção; e <strong>criação de ferramentas internas</strong> usando IA (Claude, Gemini) com Node.js e React para aumentar a produtividade do time.
+                </p>
+                <div class="project-tags">
+                    <span class="project-tag tag-blue">PHP Custom</span>
+                    <span class="project-tag tag-purple">Node.js</span>
+                    <span class="project-tag tag-green">React</span>
+                    <span class="project-tag tag-pink">Eng. Prompts</span>
+                    <span class="project-tag tag-blue">AJAX / jQuery</span>
+                </div>
+            </div>
+
+            <!-- Projeto 3: Smart Ticket -->
+            <div class="project-card">
+                <p class="project-title">🎫 Smart Ticket System — OS Manager</p>
+                <p class="project-subtitle">API RESTful para gerenciamento de Ordens de Serviço</p>
+                <p class="project-desc">
+                    Sistema nascido de experiência real: gerenciar ordens de serviço de manutenção de máquinas de
+                    refrigeração
+                    exige tracking preciso de problemas, prioridades e resolução. Implementado com arquitetura de
+                    software moderna
+                    e padrões de mercado — zero custo de deploy usando SQLite.
+                </p>
+                <div class="project-tags">
+                    <span class="project-tag tag-blue">PHP 8.2</span>
+                    <span class="project-tag tag-purple">MVC</span>
+                    <span class="project-tag tag-purple">Repository Pattern</span>
+                    <span class="project-tag tag-green">JWT Auth</span>
+                    <span class="project-tag tag-green">SQLite</span>
+                    <span class="project-tag tag-pink">RBAC</span>
+                </div>
+                <a href="https://github.com/feipedev/smart-ticket-system" target="_blank" rel="noopener"
+                    class="project-link">
+                    🐙 Ver no GitHub
+                </a>
+            </div>
+        </div>
+
+        <!-- ══ HABILIDADES INTERPESSOAIS ══ -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon-badge">🤝</span> Habilidades Interpessoais</h2>
+            <div class="tags">
+                <span class="tag">Resolução de Problemas</span>
+                <span class="tag">Trabalho sob Pressão</span>
+                <span class="tag">Comunicação Clara</span>
+                <span class="tag">Proatividade</span>
+                <span class="tag">Aprendizado Contínuo</span>
+                <span class="tag">Atenção a Detalhes</span>
+                <span class="tag">Foco em Entrega</span>
+            </div>
+        </div>
+
+        <!-- Fim principal -->
+
+    </div>
+
+    <!-- ══ BOTÃO FLUTUANTE WHATSAPP ══ -->
+    <a href="https://wa.me/5513998015286?text=Ol%C3%A1%20Felipe%2C%20vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar!"
+        target="_blank" rel="noopener" class="fab fab-whatsapp" id="fab-whatsapp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        WhatsApp
+    </a>
+
+    <!-- ══ BOTÃO FLUTUANTE GITHUB ══ -->
+    <a href="https://github.com/feipedev" target="_blank" rel="noopener" class="fab" id="fab-github">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+        </svg>
+        GitHub · feipedev
+    </a>
+
+    <script>
+        document.querySelectorAll('.section').forEach(function(el, i) {
+            el.style.animationDelay = (i * 0.1 + 0.05) + 's';
+        });
+    </script>
+
+</body>
+
+</html>
